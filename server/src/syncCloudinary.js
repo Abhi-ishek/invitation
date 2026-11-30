@@ -27,8 +27,8 @@ const RAW_57_PRODUCTS = [
     slug: '3d-hyper-real-royal-palace-ai-wedding-invitation',
     category: '3D AI Invitation',
     description: 'Experience your likeness rendered into a grand palace ballroom with 3D fireworks, customizable royal attire, and orchestral audio.',
-    price: 1,
-    originalPrice: 2,
+    price: 830,
+    originalPrice: 1660,
     thumbnail: makeThumbUrl('Sample_1', 1),
     previewVideo: makeVideoUrl('Sample_1'),
     galleryImages: [makeThumbUrl('Sample_1', 1), makeThumbUrl('Sample_1', 2), makeThumbUrl('Sample_1', 3)],
@@ -852,8 +852,8 @@ const RAW_57_PRODUCTS = [
     slug: '3d-ai-grand-baarat-and-varmala-royal-spectacle',
     category: '3D AI Invitation',
     description: 'Grand royal wedding spectacle featuring animated 3D couple avatars exchange varmala amidst fireworks and palace celebrations.',
-    price: 1,
-    originalPrice: 500,
+    price: 830,
+    originalPrice: 1660,
     thumbnail: makeThumbUrl('3D_Ai_Wedding_Invitation_22', 1),
     previewVideo: makeVideoUrl('3D_Ai_Wedding_Invitation_22'),
     galleryImages: [makeThumbUrl('3D_Ai_Wedding_Invitation_22', 1), makeThumbUrl('3D_Ai_Wedding_Invitation_22', 2), makeThumbUrl('3D_Ai_Wedding_Invitation_22', 3)],
@@ -1153,7 +1153,7 @@ export function getPriceForVideo(previewVideoUrl, idx = 0) {
 
 export const ALL_57_PRODUCTS = RAW_57_PRODUCTS.map((item, idx) => {
   if (item.slug === '3d-ai-grand-baarat-and-varmala-royal-spectacle') {
-    return { ...item, price: 1, originalPrice: 500, discountPercent: 99 };
+    return { ...item, price: 830, originalPrice: 1660, discountPercent: 50 };
   }
   const pricing = getPriceForVideo(item.previewVideo, idx);
   return {
