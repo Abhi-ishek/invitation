@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { useEffect, useRef } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -25,9 +25,28 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import NotFoundPage from './pages/NotFoundPage';
 import PaymentHistoryPage from './pages/PaymentHistoryPage';
 
+function MetaPixelRouteTracker() {
+  const location = useLocation();
+  const lastTrackedPath = useRef(`${location.pathname}${location.search}`);
+
+  useEffect(() => {
+    const currentPath = `${location.pathname}${location.search}`;
+    if (lastTrackedPath.current === currentPath) {
+      return;
+    }
+    lastTrackedPath.current = currentPath;
+    if (typeof window.fbq === 'function') {
+      window.fbq('track', 'PageView');
+    }
+  }, [location.pathname, location.search]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <Router>
+      <MetaPixelRouteTracker />
       <div className="min-h-screen flex flex-col bg-cream text-brandText selection:bg-gold selection:text-maroon">
         {/* Sticky Luxury Navbar */}
         <Navbar />
